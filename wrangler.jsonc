@@ -1,0 +1,32 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	// Adresse de test : parure-socka.<compte>.workers.dev, plus une adresse par branche.
+	"workers_dev": true,
+	"preview_urls": true,
+	// Journaux et erreurs visibles dans le tableau de bord Cloudflare.
+	"observability": { "enabled": true },
+	"name": "parure-socka",
+	"compatibility_date": "2026-12-17",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference service binding, the service name must match the worker name
+			// see https://opennext.js.org/cloudflare/caching
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "parure-socka"
+		}
+	],
+	"images": {
+		// Enable image optimization
+		// see https://opennext.js.org/cloudflare/howtos/image
+		"binding": "IMAGES"
+	}
+}

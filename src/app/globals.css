@@ -1,0 +1,1116 @@
+@import "tailwindcss";
+
+/*
+ * Système de design Parure SOCKA
+ * ------------------------------
+ * Deux ambiances : Écrin (fond blanc, par défaut) et Nuit (sombre).
+ * Tous les composants utilisent ces variables : changer une valeur ici la change partout.
+ *
+ * Le thème suit le réglage du téléphone, sauf si le visiteur a choisi
+ * avec la bascule (attribut data-theme sur <html>, mémorisé dans le navigateur).
+ * Un élément peut aussi forcer un thème avec data-theme="ecrin" ou "nuit".
+ *
+ * Palette Écrin choisie par Eméric (22/12/2026) :
+ *   fond blanc #FFFFFF, titres brun #3F2C0E, textes secondaires gris #65605A,
+ *   petits textes gris plus clair, prix et surlignés doré #D0A00F.
+ *
+ * Contrastes sur blanc : titres 13,3:1 ; gris 6,2:1 ; gris clair 4,9:1 ; or-texte 5,1:1.
+ * Le doré #D0A00F fait 2,4:1 sur blanc : réservé aux prix (grands et très gras),
+ * aux surlignés (trait doré sous la moitié basse du mot, texte brun : 5,5:1) et aux ornements.
+ * En Nuit (fond brun très foncé), le surligné devient des lettres dorées (7,8:1) avec un trait fin :
+ * pas de bloc plein derrière un mot, qui rappellerait un logo connu.
+ * Pour un petit texte doré, utiliser --or-texte.
+ */
+
+/* ---------- Écrin (clair) ---------- */
+:root,
+[data-theme="ecrin"] {
+  color-scheme: light;
+  --fond: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f2ef;
+  --titre: #3f2c0e;
+  --encre: #1c1814;
+  --encre-douce: #65605a;
+  --encre-legere: #75706a;
+  --trait: #e6e3df;
+  --trait-fort: #8f8a83;
+  --or: #d0a00f;
+  --or-texte: #8a6a08;
+  --or-reflet: #f5e3a3;
+  --prix: #d0a00f;
+  --surligneur: #d0a00f;
+  --sur-surligneur: #3f2c0e;
+  --surligne-bas: 0.14em;
+  --surligne-haut: 0.6em; /* trait de feutre sur la moitié basse des lettres */
+  --bloc: #3f2c0e;
+  --graphe: #d0a00f; /* marques des graphiques (barres, jauges) */
+  --graphe-piste: #f3e6bd; /* fond des jauges : un cran plus clair du même doré */
+  --sur-accent: #ffffff;
+  --accent: #1c1814;
+  --succes: #2f6b42;
+  --alerte: #a3232a;
+  --info: #2a5aa8;
+  --ombre: 0 1px 2px rgb(28 24 20 / 0.06), 0 8px 24px -8px rgb(28 24 20 / 0.12);
+  --voile: rgb(255 255 255 / 0.85);
+  /* Graffiti (Atelier) : rubans, stickers dorés, grain du mur, nuage de bombe. */
+  --ruban-a-fond: #3f2c0e;
+  --ruban-a-texte: #d0a00f;
+  --ruban-b-fond: #d0a00f;
+  --ruban-b-texte: #3f2c0e;
+  --ruban-b-bord: transparent;
+  --sticker-or-fond: #d0a00f;
+  --sticker-or-texte: #3f2c0e;
+  --sticker-or-bord: transparent;
+  --grain-mur: var(--texture-grain-sombre);
+  --brume: 0.34;
+}
+
+/* ---------- Nuit (sombre) ---------- */
+[data-theme="nuit"] {
+  color-scheme: dark;
+  --fond: #16100a;
+  --surface: #1e1710;
+  --surface-2: #2a2118;
+  --titre: #f2ebdd;
+  --encre: #f2ebdd;
+  --encre-douce: #b3a898;
+  --encre-legere: #978d80;
+  --trait: #3d3226;
+  --trait-fort: #7a6e60;
+  --or: #d0a00f;
+  --or-texte: #e0be6e;
+  --or-reflet: #f3dc9e;
+  --prix: #d0a00f;
+  --surligneur: #d0a00f;
+  --sur-surligneur: #d0a00f; /* en Nuit : lettres dorées et simple trait doré dessous, jamais de bloc plein */
+  --surligne-bas: 0.1em;
+  --surligne-haut: 0.2em;
+  --bloc: #d0a00f;
+  --graphe: #d0a00f;
+  --graphe-piste: #4a3b14;
+  --sur-accent: #16100a;
+  --accent: #d0a00f;
+  --succes: #6fcb8c;
+  --alerte: #f07a7a;
+  --info: #8fb2ee;
+  --ombre: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+  --voile: rgb(22 16 10 / 0.85);
+  /* Graffiti : en Nuit, jamais de bloc doré plein derrière un mot (ruban et sticker dorés deviennent des contours). */
+  --ruban-a-fond: #f2ebdd;
+  --ruban-a-texte: #3f2c0e;
+  --ruban-b-fond: #2a2118;
+  --ruban-b-texte: #d0a00f;
+  --ruban-b-bord: #d0a00f;
+  --sticker-or-fond: #2a2118;
+  --sticker-or-texte: #d0a00f;
+  --sticker-or-bord: #d0a00f;
+  --grain-mur: var(--texture-grain-clair);
+  --brume: 0.3;
+}
+
+/* Réglage du téléphone en sombre, sans choix manuel : mêmes valeurs que Nuit. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --fond: #16100a;
+    --surface: #1e1710;
+    --surface-2: #2a2118;
+    --titre: #f2ebdd;
+    --encre: #f2ebdd;
+    --encre-douce: #b3a898;
+    --encre-legere: #978d80;
+    --trait: #3d3226;
+    --trait-fort: #7a6e60;
+    --or: #d0a00f;
+    --or-texte: #e0be6e;
+    --or-reflet: #f3dc9e;
+    --prix: #d0a00f;
+    --surligneur: #d0a00f;
+    --sur-surligneur: #d0a00f;
+    --surligne-bas: 0.1em;
+    --surligne-haut: 0.2em;
+    --bloc: #d0a00f;
+    --graphe: #d0a00f;
+    --graphe-piste: #4a3b14;
+    --sur-accent: #16100a;
+    --accent: #d0a00f;
+    --succes: #6fcb8c;
+    --alerte: #f07a7a;
+    --info: #8fb2ee;
+    --ombre: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -12px rgb(0 0 0 / 0.7);
+    --voile: rgb(22 16 10 / 0.85);
+    /* Graffiti : en Nuit, jamais de bloc doré plein derrière un mot (ruban et sticker dorés deviennent des contours). */
+    --ruban-a-fond: #f2ebdd;
+    --ruban-a-texte: #3f2c0e;
+    --ruban-b-fond: #2a2118;
+    --ruban-b-texte: #d0a00f;
+    --ruban-b-bord: #d0a00f;
+    --sticker-or-fond: #2a2118;
+    --sticker-or-texte: #d0a00f;
+    --sticker-or-bord: #d0a00f;
+    --grain-mur: var(--texture-grain-clair);
+    --brume: 0.3;
+  }
+}
+
+/* ---------- Valeurs communes aux deux ambiances ---------- */
+:root {
+  /* Couleurs des pierres (voile de couleur de « Le fil »). */
+  --pierre-vert: #2f7d4a;
+  --pierre-rouge: #b3262e;
+  --pierre-bleu: #2a5aa8;
+  --pierre-orange: #d9822b;
+
+  /* Durées d'animation : rythme « spectaculaire mais pas lent » (Eméric, 22/12). */
+  --duree-micro: 140ms; /* survol, appui */
+  --duree-courte: 280ms; /* bascule, apparition d'un petit élément */
+  --duree-moyenne: 520ms; /* ouverture d'une fiche, changement de section */
+  --duree-longue: 800ms; /* entrée d'un titre, révélation au défilement */
+  --duree-scene: 1400ms; /* mouvements de caméra 3D */
+  --cadence: 90ms; /* écart entre deux éléments qui entrent l'un après l'autre */
+
+  /* Mise en page. */
+  --largeur-max: 80rem;
+  --gouttiere: clamp(1rem, 4vw, 2.5rem);
+  --rayon: 0.75rem; /* arrondi courant : champs, cartes, panneaux */
+  --rayon-grand: 2.5rem; /* grand arrondi des formes libres (images) */
+  --decalage: 0.5rem; /* bloc de couleur décalé derrière les images */
+
+  /* Textures des murs et du papier (bruit SVG, dessiné une fois puis répété). */
+  --texture-grain-sombre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 .75 0 0 0 -.42'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
+  --texture-grain-clair: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .92 0 0 0 0 .86 .7 0 0 0 -.39'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23g%29'/%3E%3C/svg%3E");
+  --texture-taches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='720'%3E%3Cfilter id='t' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0055' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .9 0 0 0 0 .8 .4 0 0 0 -.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23t%29'/%3E%3C/svg%3E");
+  --texture-papier: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9 .35' numOctaves='2' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .16 .6 0 0 0 -.33'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
+}
+
+@theme inline {
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-encre: var(--encre);
+  --color-encre-douce: var(--encre-douce);
+  --color-encre-legere: var(--encre-legere);
+  --color-titre: var(--titre);
+  --color-prix: var(--prix);
+  --color-bloc: var(--bloc);
+  --color-graphe: var(--graphe);
+  --color-graphe-piste: var(--graphe-piste);
+  --color-surligneur: var(--surligneur);
+  --color-sur-surligneur: var(--sur-surligneur);
+  --color-trait: var(--trait);
+  --color-trait-fort: var(--trait-fort);
+  --color-or: var(--or);
+  --color-or-texte: var(--or-texte);
+  --color-or-reflet: var(--or-reflet);
+  --color-accent: var(--accent);
+  --color-sur-accent: var(--sur-accent);
+  --color-succes: var(--succes);
+  --color-alerte: var(--alerte);
+  --color-info: var(--info);
+  --color-pierre-vert: var(--pierre-vert);
+  --color-pierre-rouge: var(--pierre-rouge);
+  --color-pierre-bleu: var(--pierre-bleu);
+  --color-pierre-orange: var(--pierre-orange);
+
+  --font-display: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
+
+  --shadow-ecrin: var(--ombre);
+  --radius-ecrin: var(--rayon);
+}
+
+@theme {
+  /* Échelle typographique fluide (téléphone → grand écran). */
+  --text-display: clamp(2.5rem, 1.1rem + 6vw, 6.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.02em;
+  --text-titre-1: clamp(1.875rem, 1.3rem + 2.6vw, 3.75rem);
+  --text-titre-1--line-height: 1.02;
+  --text-titre-2: clamp(1.375rem, 1.1rem + 1.4vw, 2.375rem);
+  --text-titre-2--line-height: 1.08;
+  --text-titre-3: clamp(1.0625rem, 1rem + 0.4vw, 1.375rem);
+  --text-titre-3--line-height: 1.15;
+  --text-chapo: clamp(1.125rem, 1.05rem + 0.4vw, 1.375rem);
+  --text-chapo--line-height: 1.55;
+  --text-corps: 1rem;
+  --text-corps--line-height: 1.65;
+  --text-petit: 0.875rem;
+  --text-petit--line-height: 1.5;
+  --text-surtitre: 0.75rem;
+  --text-surtitre--line-height: 1.3;
+  --text-surtitre--letter-spacing: 0.28em;
+
+  /* Courbes d'animation. */
+  --ease-ecrin: cubic-bezier(0.22, 1, 0.36, 1); /* sortie douce : apparitions */
+  --ease-glisse: cubic-bezier(0.65, 0, 0.35, 1); /* entrée-sortie : caméra, transitions */
+  --ease-rebond: cubic-bezier(0.34, 1.56, 0.64, 1); /* petit rebond : badges, compteurs */
+
+  /* Entrée d'un bloc : monte, passe du flou au net. */
+  --animate-apparition: apparition var(--duree-longue) var(--ease-ecrin) both;
+  /* Entrée d'un titre : sort d'un masque en se redressant, comme une affiche qu'on dévoile. */
+  --animate-revele: revele var(--duree-longue) var(--ease-ecrin) both;
+  /* Surligné doré tracé de gauche à droite, comme un coup de feutre. */
+  --animate-trace: trace var(--duree-moyenne) var(--ease-glisse) both;
+
+  @keyframes apparition {
+    from {
+      opacity: 0;
+      transform: translateY(2.5rem);
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+  }
+
+  /* Marges négatives larges : à la fin, le masque ne rogne ni le surligné ni les accents. */
+  @keyframes revele {
+    from {
+      clip-path: inset(-50% -10% 100% -10%);
+      transform: translateY(45%) skewY(5deg);
+    }
+    to {
+      clip-path: inset(-50% -10% -50% -10%);
+      transform: none;
+    }
+  }
+
+  @keyframes trace {
+    from {
+      background-size: 0% 100%;
+    }
+    to {
+      background-size: 100% 100%;
+    }
+  }
+}
+
+/* Grille : 4 colonnes sur téléphone, 8 sur tablette, 12 sur ordinateur. */
+@utility grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gouttiere);
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Mot surligné au feutre doré, comme sur une affiche. Le texte reste foncé, donc lisible. */
+@utility surligne {
+  color: var(--sur-surligneur);
+  background-image: linear-gradient(
+    to top,
+    transparent var(--surligne-bas),
+    var(--surligneur) var(--surligne-bas),
+    var(--surligneur) var(--surligne-haut),
+    transparent var(--surligne-haut)
+  );
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding-inline: 0.12em;
+  margin-inline: -0.06em;
+  border-radius: 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Forme libre : grands et petits arrondis en alternance (images, cartes).
+   Abstrait, mais toujours la même forme partout. */
+@utility forme-libre {
+  border-radius: var(--rayon-grand) var(--rayon) var(--rayon-grand) var(--rayon);
+}
+
+/* Grille décalée : un élément sur deux descend d'un cran, à partir de la tablette.
+   Le rythme reste régulier : même décalage partout. */
+@utility grille-decalee {
+  @media (width >= 48rem) {
+    & > :nth-child(even) {
+      margin-top: clamp(2rem, 6vw, 5rem);
+    }
+  }
+}
+
+/* Champs numérotés 01, 02, 03… dans un formulaire. */
+@utility numeroter {
+  counter-reset: champ;
+  & .champ-libelle::before {
+    counter-increment: champ;
+    content: counter(champ, decimal-leading-zero);
+    margin-right: 0.75em;
+    color: var(--or-texte);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@utility conteneur {
+  width: 100%;
+  max-width: var(--largeur-max);
+  margin-inline: auto;
+  padding-inline: var(--gouttiere);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body,
+  [data-theme] {
+    background-color: var(--fond);
+    color: var(--encre);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    transition:
+      background-color var(--duree-moyenne) var(--ease-glisse),
+      color var(--duree-moyenne) var(--ease-glisse);
+  }
+
+  /* Titres : Archivo élargie (Expanded) et très grasse, toujours en capitales, en brun. */
+  .font-display {
+    color: var(--titre);
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    /* Filet de sécurité : un mot trop long pour la ligne passe à la ligne au lieu de déborder. */
+    overflow-wrap: break-word;
+  }
+
+  /* Prix : même graisse que les titres, en largeur normale pour tenir sur les cartes. */
+  .font-display.prix {
+    font-stretch: 100%;
+    font-variation-settings: "wdth" 100;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: var(--or-reflet);
+    color: #1c1814;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--or-texte);
+    outline-offset: 3px;
+  }
+}
+
+/* Boutons à étincelles : un reflet doré balaie le bouton au clic
+   (les étincelles elles-mêmes sont créées par EtincellesOr). */
+[data-etincelles] {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+[data-etincelles]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgb(245 227 163 / 0.85) 42%,
+    rgb(208 160 15 / 0.95) 50%,
+    rgb(245 227 163 / 0.85) 58%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+}
+[data-etincelles].scintille::after {
+  animation: balayage-or var(--duree-moyenne) var(--ease-glisse);
+}
+/* Bande défilante (Defilant) : la liste est doublée, on glisse d'une demi-largeur. */
+@keyframes defile {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes balayage-or {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* ---------- Scène 3D de l'accueil ---------- */
+
+/* Fiche d'une breloque : glisse depuis le bas (téléphone) ou la droite (ordinateur). */
+.fiche-breloque[open] {
+  animation: fiche-bas var(--duree-moyenne) var(--ease-ecrin);
+}
+.fiche-breloque::backdrop {
+  background: rgb(22 16 10 / 0.55);
+  backdrop-filter: blur(3px);
+}
+.fiche-breloque[open]::backdrop {
+  animation: fondu var(--duree-courte) ease-out;
+}
+@media (width >= 64rem) {
+  .fiche-breloque[open] {
+    animation-name: fiche-droite;
+  }
+}
+@keyframes fiche-bas {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes fiche-droite {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes fondu {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Trait doré qui descend : « Faites défiler ». */
+.indice-defilement {
+  transform-origin: top;
+  animation: indice 1.8s var(--ease-glisse) infinite;
+}
+@keyframes indice {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  45% {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+  55% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+  }
+}
+
+/* Mini-carte des breloques : toujours visible quand on y navigue au clavier. */
+.mini-carte:focus-within {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* Révélation au défilement, sans JavaScript, là où le navigateur sait le faire.
+   Ailleurs, l'élément est simplement visible. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .au-defilement {
+      animation: apparition linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 70%;
+    }
+  }
+}
+
+/* Visiteurs qui ont demandé moins d'animations : tout devient instantané. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duree-micro: 0.01ms;
+    --duree-courte: 0.01ms;
+    --duree-moyenne: 0.01ms;
+    --duree-longue: 0.01ms;
+    --duree-scene: 0.01ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Icône de la bascule : on montre la lune en Écrin, le soleil en Nuit. */
+.si-nuit {
+  display: none;
+}
+[data-theme="nuit"] .si-nuit {
+  display: inline-flex;
+}
+[data-theme="nuit"] .si-ecrin {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .si-nuit {
+    display: inline-flex;
+  }
+  :root:not([data-theme]) .si-ecrin {
+    display: none;
+  }
+}
+
+/* ---------- Graffiti (page Atelier, à étendre aux autres pages) ----------
+   Composants : src/components/graffiti/. Les éléments marqués data-anim="chargement" s'animent à l'ouverture
+   de la page, ceux marqués data-graffiti quand ils arrivent à l'écran (ObservateurGraffiti pose data-vu).
+   Sans JavaScript ou avec moins d'animations, tout est visible tout de suite. */
+
+/* Avancée du coup de bombe : -30 % = rien n'est peint, 125 % = tout est peint. */
+@property --balayage {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 125%;
+}
+
+/* Dans la couche « components » : les classes utilitaires de Tailwind peuvent encore les ajuster. */
+@layer components {
+  /* Murs : grain discret sur la page, béton taché pour le mur sombre. */
+  .mur-clair {
+    background-image: var(--grain-mur);
+  }
+  .mur-sombre {
+    background-color: #1a130c;
+    background-image: var(--texture-taches), var(--texture-grain-clair);
+  }
+
+  /* Titre peint à la bombe (TitreBombe) : brume dorée, peinture aux bords irréguliers, coulures. */
+  .titre-bombe {
+    position: relative;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+  }
+  .titre-bombe-brume {
+    position: absolute;
+    inset: -0.25em;
+    padding: 0.25em;
+    color: var(--or);
+    opacity: var(--brume);
+    filter: blur(0.1em);
+    pointer-events: none;
+    mask-image: linear-gradient(100deg, #000 calc(var(--balayage) - 30%), transparent calc(var(--balayage) - 4%));
+  }
+  /* Place réservée aux coulures sous le titre, sans pousser la mise en page. */
+  .titre-bombe-masque,
+  .titre-bombe-encre {
+    display: block;
+    padding-bottom: 1.2em;
+    margin-bottom: -1.2em;
+  }
+  .titre-bombe-masque {
+    mask-image: linear-gradient(100deg, #000 calc(var(--balayage) - 14%), transparent calc(var(--balayage) + 4%));
+  }
+  .titre-bombe-encre {
+    color: var(--titre);
+    text-shadow: 0.035em 0.045em 0 var(--or);
+    filter: url(#graffiti-bombe);
+    will-change: transform;
+  }
+  /* Nuage doré au bout de la bombe, pendant qu'elle peint. */
+  .titre-bombe::after {
+    content: "";
+    position: absolute;
+    top: -0.15em;
+    left: var(--balayage);
+    width: 0.9em;
+    height: 1.25em;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(245 227 163 / 0.9), rgb(208 160 15 / 0.45) 45%, transparent);
+    filter: blur(0.12em);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .titre-bombe-pied {
+    position: relative;
+  }
+  .coulure {
+    position: absolute;
+    top: calc(100% - 0.27em);
+    left: var(--x);
+    width: var(--w);
+    height: var(--l);
+    margin-left: calc(var(--w) / -2);
+    border-radius: 0 0 999px 999px;
+    background: currentColor;
+  }
+  /* Raccord évasé avec la lettre, puis goutte au bout. */
+  .coulure::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: calc(var(--w) * 2.6);
+    height: calc(var(--w) * 2.2);
+    translate: -50% 0;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 0, 64% 100%, 36% 100%);
+  }
+  .coulure::after {
+    content: "";
+    position: absolute;
+    bottom: calc(var(--w) * -0.6);
+    left: 50%;
+    width: calc(var(--w) * 1.8);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* Signature de graffeur (Tag). */
+  .tag-graffiti {
+    display: inline-block;
+    padding: 0.15em 0.3em;
+    color: var(--or);
+    line-height: 0.9;
+    white-space: nowrap;
+    text-shadow: 0 0 0.2em rgb(208 160 15 / 0.45);
+    filter: url(#graffiti-bombe);
+    mask-image: linear-gradient(100deg, #000 calc(var(--balayage) - 16%), transparent calc(var(--balayage) + 4%));
+  }
+
+  /* Stickers : contour blanc découpé et ombre, collés de travers. */
+  .sticker {
+    display: inline-flex;
+    rotate: var(--rotation, 0deg);
+    filter: drop-shadow(0 8px 10px rgb(28 24 20 / 0.32));
+  }
+  .sticker-pilule {
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.62em 1.15em 0.55em;
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 0 0 3px #fff;
+  }
+  .sticker-brun {
+    background: #3f2c0e;
+    color: #d0a00f;
+  }
+  .sticker-or {
+    background: var(--sticker-or-fond);
+    color: var(--sticker-or-texte);
+    box-shadow:
+      inset 0 0 0 2px var(--sticker-or-bord),
+      0 0 0 3px #fff;
+  }
+  .sticker-blanc {
+    background: #fff;
+    color: #3f2c0e;
+    box-shadow:
+      inset 0 0 0 2px #3f2c0e,
+      0 0 0 3px #fff;
+  }
+  .sticker-rond {
+    width: var(--taille, 7.5rem);
+    aspect-ratio: 1;
+  }
+  .sticker-rond-anneau {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+  .sticker-rond-texte {
+    font-family: var(--font-archivo), sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+  }
+  .sticker-rond-lettre {
+    font-family: var(--font-archivo), sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+  }
+  .sticker-bonjour {
+    flex-direction: column;
+    width: 12.5rem;
+    overflow: hidden;
+    border-radius: 0.9rem;
+    background: #fff;
+    box-shadow: 0 0 0 3px #fff;
+  }
+  .sticker-bonjour-haut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.6rem 0.75rem 0.5rem;
+    background: #3f2c0e;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  .sticker-bonjour-titre {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    line-height: 1;
+    letter-spacing: 0.04em;
+  }
+  .sticker-bonjour-sous {
+    margin-top: 0.25rem;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+  }
+  .sticker-bonjour-nom {
+    display: block;
+    padding: 0.35rem 0.75rem 0.65rem;
+    color: #3f2c0e;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    text-align: center;
+    rotate: -4deg;
+  }
+
+  /* Éclaboussure de peinture. */
+  .eclaboussure {
+    opacity: var(--opacite, 1);
+    filter: url(#graffiti-bombe);
+  }
+
+  /* Trait de marqueur qui se dessine. */
+  .trait-marqueur {
+    overflow: visible;
+    color: var(--or);
+  }
+  .trait-marqueur path {
+    stroke: currentColor;
+    stroke-width: 3.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  /* Bout de scotch. */
+  .scotch {
+    position: absolute;
+    z-index: 2;
+    width: 5.75rem;
+    height: 1.55rem;
+    background:
+      linear-gradient(180deg, rgb(255 255 255 / 0.28), transparent 60%),
+      rgb(233 222 196 / 0.82);
+    clip-path: polygon(4% 0, 96% 0, 100% 14%, 96% 28%, 100% 42%, 96% 57%, 100% 71%, 96% 86%, 100% 100%, 4% 100%, 0 86%, 4% 71%, 0 57%, 4% 42%, 0 28%, 4% 14%);
+  }
+
+  /* Affiche collée au mur. Le papier reste clair (data-theme="ecrin") même sur le mur sombre. */
+  .affiche {
+    position: relative;
+    height: 100%;
+    rotate: var(--rotation, 0deg);
+    filter: drop-shadow(0 16px 18px rgb(0 0 0 / 0.5));
+  }
+  .affiche-papier {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 2.4rem 1.6rem 2.3rem;
+    background-color: var(--papier, #f6f1e6);
+    background-image:
+      var(--texture-papier),
+      linear-gradient(90deg, transparent 49.7%, rgb(28 24 20 / 0.06) 50%, transparent 50.3%);
+  }
+  .affiche-papier[data-papier="creme"] {
+    --papier: #f6f1e6;
+  }
+  .affiche-papier[data-papier="blanc"] {
+    --papier: #ffffff;
+  }
+  .affiche-papier[data-papier="kraft"] {
+    --papier: #dcc7a3;
+    --encre-douce: #4a3f33; /* lisible sur le kraft (6:1) */
+  }
+  .affiche-scotch-gauche {
+    top: -0.55rem;
+    left: 0.6rem;
+    rotate: -30deg;
+  }
+  .affiche-scotch-droite {
+    top: -0.55rem;
+    right: 0.6rem;
+    rotate: 26deg;
+  }
+  /* Numéro au pochoir : peinture dorée coupée par un pont horizontal. */
+  .affiche-numero {
+    color: var(--or);
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 2.6rem + 2.4vw, 5rem);
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    line-height: 0.78;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 0.14em rgb(208 160 15 / 0.35);
+    filter: url(#graffiti-bombe);
+    mask-image: linear-gradient(to bottom, #000 0 46%, transparent 46% 53%, #000 53%);
+  }
+  .affiche-papier[data-papier="kraft"] .affiche-numero {
+    color: #3f2c0e;
+    text-shadow: none;
+  }
+  /* Tampon « À venir » : l'information manque encore, et ça se voit. */
+  .affiche-tampon {
+    rotate: -6deg;
+    margin-block: 0.15rem;
+    padding: 0.22em 0.65em 0.15em;
+    border: 3px solid currentColor;
+    border-radius: 0.4rem;
+    color: #3f2c0e;
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 900;
+    font-stretch: 125%;
+    font-variation-settings: "wdth" 125;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    filter: url(#graffiti-tampon);
+  }
+
+  /* Photo façon polaroïd, scotchée au mur. */
+  .polaroid {
+    rotate: var(--rotation, 0deg);
+  }
+  .polaroid-carte {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding: 0.7rem 0.7rem 0.9rem;
+    background: #fff;
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.08),
+      0 22px 34px -16px rgb(28 24 20 / 0.5);
+    transition: transform var(--duree-moyenne) var(--ease-ecrin);
+  }
+  .polaroid-carte:hover,
+  .polaroid-carte:focus-visible {
+    transform: rotate(calc(var(--rotation, 0deg) * -1)) scale(1.02);
+  }
+  .polaroid-photo {
+    display: block;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f4f2ef;
+  }
+  .polaroid-legende {
+    padding-inline: 0.3rem;
+    color: #3f2c0e;
+    font-size: 1.9rem;
+    line-height: 1.05;
+    rotate: -2deg;
+  }
+  .polaroid-scotch {
+    top: -0.7rem;
+    left: 50%;
+    translate: -50% 0;
+    rotate: -4deg;
+  }
+
+  /* Rubans croisés. */
+  .ruban-croise {
+    position: relative;
+    isolation: isolate;
+    height: clamp(8rem, 5.5rem + 7vw, 12.5rem);
+    overflow: hidden;
+  }
+  .ruban-bande {
+    position: absolute;
+    top: 50%;
+    left: -15vw;
+    width: 130vw;
+    padding-block: 0.65rem;
+  }
+  .ruban-a {
+    z-index: 1;
+    background: var(--ruban-a-fond);
+    color: var(--ruban-a-texte);
+    transform: translateY(-50%) rotate(-3deg);
+    box-shadow: 0 12px 24px -14px rgb(0 0 0 / 0.55);
+  }
+  .ruban-b {
+    background: var(--ruban-b-fond);
+    color: var(--ruban-b-texte);
+    box-shadow:
+      inset 0 2px 0 var(--ruban-b-bord),
+      inset 0 -2px 0 var(--ruban-b-bord);
+    transform: translateY(-50%) rotate(2.6deg);
+  }
+  .ruban-piste {
+    display: flex;
+    width: max-content;
+  }
+  .ruban-mot {
+    padding-inline: 1.1rem;
+    color: inherit;
+    font-size: clamp(1rem, 0.8rem + 1vw, 1.75rem);
+    white-space: nowrap;
+  }
+  .ruban-etoile {
+    font-size: 1.1em;
+    opacity: 0.85;
+  }
+
+  /* Animations graffiti : seulement si le visiteur n'a pas demandé moins d'animations. */
+  @media (prefers-reduced-motion: no-preference) {
+    .titre-bombe:is([data-anim="chargement"], [data-vu]) {
+      animation: bombe-balayage 1s cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--retard, 0ms) both;
+    }
+    .titre-bombe:is([data-anim="chargement"], [data-vu])::after {
+      animation: bombe-nuage 1s linear var(--retard, 0ms) both;
+    }
+    .titre-bombe:is([data-anim="chargement"], [data-vu]) .coulure {
+      animation: coulure var(--duree) cubic-bezier(0.3, 0.55, 0.3, 1) calc(var(--retard, 0ms) + var(--attente)) both;
+    }
+    .tag-graffiti:is([data-anim="chargement"], [data-vu]) {
+      animation: bombe-balayage 650ms cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--retard, 0ms) both;
+    }
+    .sticker:is([data-anim="chargement"], [data-vu]) {
+      animation: colle-sticker 560ms var(--ease-ecrin) var(--retard, 0ms) both;
+    }
+    .sticker-rond-anneau {
+      animation: tourne 26s linear infinite;
+    }
+    .eclaboussure:is([data-anim="chargement"], [data-vu]) {
+      animation: eclabousse 420ms var(--ease-rebond) var(--retard, 0ms) both;
+    }
+    .trait-marqueur:is([data-anim="chargement"], [data-vu]) path {
+      animation: trace-marqueur 650ms cubic-bezier(0.6, 0, 0.3, 1) calc(var(--retard, 0ms) + var(--rang, 0) * 550ms) both;
+    }
+    :is(.affiche, .polaroid)[data-vu] {
+      animation: colle-affiche 700ms var(--ease-ecrin) calc(var(--rang, 0) * 110ms) both;
+    }
+    :is(.affiche, .polaroid)[data-vu] .scotch {
+      animation: colle-scotch 320ms var(--ease-rebond) calc(var(--rang, 0) * 110ms + 480ms) both;
+    }
+    .ruban-piste {
+      animation: defile 40s linear infinite;
+    }
+    .ruban-piste-inverse {
+      animation-duration: 52s;
+      animation-direction: reverse;
+    }
+  }
+  /* Avant l'arrivée à l'écran : rien n'est encore peint ni collé (seulement si JavaScript tourne). */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    :is(.titre-bombe, .tag-graffiti)[data-graffiti]:not([data-vu]) {
+      --balayage: -30%;
+    }
+    .titre-bombe[data-graffiti]:not([data-vu]) .coulure {
+      clip-path: inset(0 -300% 100% -300%);
+    }
+    :is(.sticker, .eclaboussure, .affiche, .polaroid)[data-graffiti]:not([data-vu]) {
+      opacity: 0;
+    }
+    .trait-marqueur[data-graffiti]:not([data-vu]) path {
+      stroke-dashoffset: 1;
+    }
+  }
+}
+
+@keyframes bombe-balayage {
+  from {
+    --balayage: -30%;
+  }
+  to {
+    --balayage: 125%;
+  }
+}
+@keyframes bombe-nuage {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes coulure {
+  from {
+    clip-path: inset(0 -300% 100% -300%);
+  }
+  to {
+    clip-path: inset(0 -300% -100% -300%);
+  }
+}
+@keyframes colle-sticker {
+  0% {
+    opacity: 0;
+    transform: scale(1.8) rotate(16deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-3deg);
+  }
+  78% {
+    transform: scale(1.03) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes tourne {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes eclabousse {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: var(--opacite, 1);
+    transform: none;
+  }
+}
+@keyframes trace-marqueur {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes colle-affiche {
+  from {
+    opacity: 0;
+    transform: translateY(-1.25rem) scale(1.07) rotate(5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes colle-scotch {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

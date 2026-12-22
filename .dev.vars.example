@@ -1,0 +1,2 @@
+# Variables pour "npm run preview" (Wrangler). Copier en .dev.vars.
+NEXTJS_ENV=development
